@@ -14,6 +14,10 @@ def validate_entry(text: str) -> None:
         raise ValueError("Entry must be non-empty with no leading or trailing whitespace.")
     if "\n" in text or "\r" in text or len(text.splitlines()) != 1:
         raise ValueError("Entry must be a single line.")
+    if not text.isascii():
+        raise ValueError("Entry must contain only ASCII characters.")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
+        raise ValueError("Entry must not contain control characters.")
     if len(text) > MAX_CHARS:
         raise ValueError(f"Entry exceeds {MAX_CHARS} characters ({len(text)}).")
 
